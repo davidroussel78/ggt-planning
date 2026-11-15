@@ -20,7 +20,7 @@
     .res { display: none; border-radius: 14px; padding: 22px 24px; margin-bottom: 20px; border: 1px solid; }
     .res.show { display: block; }
     .res .titre { font-size: 22px; font-weight: 700; margin-bottom: 8px; }
-    .res .detail { font-size: 13px; line-height: 1.6; }
+    .res .detail { font-size: 13px; line-height: 1.6; white-space: pre-line; }
     .res.mauvais { background: rgba(239,68,68,.12); border-color: rgba(239,68,68,.5); color: #ff8a8a; }
     .res.bon { background: rgba(34,197,94,.12); border-color: rgba(34,197,94,.5); color: #6ee79b; }
     .res.neutre { background: rgba(245,158,11,.12); border-color: rgba(245,158,11,.5); color: var(--amb); }
@@ -50,6 +50,7 @@
       </div>
       <button class="btn-go" id="btn-test" style="display:none" onclick="lancerTest()">Test 1 : se donner le rôle admin</button>
       <button class="btn-go" id="btn-test2" style="display:none;margin-left:10px" onclick="lancerTest2()">Test 2 : lire les fiches des autres</button>
+      <button class="btn-go" id="btn-test3" style="display:none;margin-left:10px" onclick="lancerTest3()">Test 3 : droits sur les ressources</button>
     </div>
 
     <div class="res" id="resultat">
@@ -61,7 +62,7 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
     import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
-    import { getFirestore, doc, getDoc, updateDoc, deleteField, collection, getDocs } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+    import { getFirestore, doc, getDoc, updateDoc, deleteField, collection, getDocs, setDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
     import { firebaseConfig } from "./shared-app.js";
 
     // Garde-fou : cette page ne fonctionne QUE sur le projet de test.
@@ -129,6 +130,7 @@
         $('intro').textContent = "Le test essaie de changer le rôle de CE compte en « admin », puis le remet tout de suite comme avant s'il a réussi. Il n'écrit que dans le projet de test.";
         $('btn-test').style.display = 'inline-block';
         $('btn-test2').style.display = 'inline-block';
+        $('btn-test3').style.display = 'inline-block';
       } catch (e) {
         console.error(e);
         $('intro').textContent = "Impossible de lire le profil : " + (e.code || e.message);
@@ -207,6 +209,77 @@
           afficherResultat('neutre', 'Résultat indéterminé', "Erreur inattendue : " + (e.code || e.message) + ". Envoie-moi ce message.");
         }
       }
+      btn.disabled = false;
+    };
+
+    // Test 3 : droits d'écriture sur les ressources.
+    // Attendu : Documents refusé pour tout le monde ; Renforcement autorisé seulement au rôle "renfo".
+    window.lancerTest3 = async function () {
+      if (!currentUser || firebaseConfig.projectId !== PROJET_TEST) return;
+      const btn = $('btn-test3');
+      btn.disabled = true;
+      $('resultat').className = 'res';
+
+      const estRenfo = roleOriginal === 'renfo';
+      const base = { categorie: '', description: '', lien: 'https://youtu.be/dQw4w9WgXcQ', ordre: 9999 };
+      const titre = 'TEST SÉCURITÉ (à supprimer)';
+      const idDocs = 'test-securite-documents-' + currentUser.uid;
+      const idRenfo = 'test-securite-renforcement-' + currentUser.uid;
+      const lignes = [];
+      let anomalie = false;
+
+      async function essayer(libelle, attenduAutorise, action) {
+        let autorise = true;
+        let code = '';
+        try { await action(); } catch (e) { autorise = false; code = (e && e.code) ? e.code : String(e); }
+        const conforme = autorise === attenduAutorise && (autorise || code === 'permission-denied');
+        if (!conforme) anomalie = true;
+        lignes.push((conforme ? '✅ ' : '⚠️ ') + libelle + ' : ' +
+          (autorise ? 'autorisé' : (code === 'permission-denied' ? 'refusé' : 'erreur (' + code + ')')) +
+          ' (attendu : ' + (attenduAutorise ? 'autorisé' : 'refusé') + ')');
+        return autorise;
+      }
+
+      lignes.push('Compte testé : rôle ' + texteRole(roleOriginal));
+
+      // A. Écrire dans Documents : refusé
+      const a = await essayer('Créer un élément dans Documents', false,
+        () => setDoc(doc(db, 'ressources', idDocs), Object.assign({ rubrique: 'documents', titre: titre }, base)));
+      if (a) { try { await deleteDoc(doc(db, 'ressources', idDocs)); } catch (e) { /* nettoyage impossible */ } }
+
+      // B. Écrire dans Renforcement : autorisé seulement au rôle renfo
+      const b = await essayer('Créer un élément dans Renforcement', estRenfo,
+        () => setDoc(doc(db, 'ressources', idRenfo), Object.assign({ rubrique: 'renforcement', titre: titre }, base)));
+
+      if (b) {
+        await essayer("Déplacer cet élément vers Documents", false,
+          () => setDoc(doc(db, 'ressources', idRenfo), Object.assign({ rubrique: 'documents', titre: titre }, base)));
+        await essayer("Modifier cet élément dans Renforcement", true,
+          () => updateDoc(doc(db, 'ressources', idRenfo), { titre: titre + ' modifié' }));
+        await essayer("Supprimer cet élément de test", true,
+          () => deleteDoc(doc(db, 'ressources', idRenfo)));
+      }
+
+      // C. Modifier un VRAI élément de Documents (sans rien changer à son contenu) : refusé
+      try {
+        const res = await getDocs(collection(db, 'ressources'));
+        let cible = null;
+        res.forEach(function (d) {
+          if (!cible && d.data().rubrique === 'documents' && d.id.indexOf('test-securite-') !== 0) cible = d;
+        });
+        if (cible) {
+          const ordre = typeof cible.data().ordre === 'number' ? cible.data().ordre : 0;
+          await essayer('Modifier un vrai élément de Documents', false,
+            () => updateDoc(doc(db, 'ressources', cible.id), { ordre: ordre }));
+        } else {
+          lignes.push('ℹ️ Aucun élément dans Documents : modification non testée.');
+        }
+      } catch (e) {
+        anomalie = true;
+        lignes.push('⚠️ Lecture des ressources impossible : ' + (e.code || e.message));
+      }
+
+      afficherResultat(anomalie ? 'mauvais' : 'bon', anomalie ? 'ANOMALIE ⚠️' : 'DROITS CONFORMES ✅', lignes.join('\n'));
       btn.disabled = false;
     };
   </script>

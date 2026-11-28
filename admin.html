@@ -269,20 +269,23 @@ textarea::placeholder{color:var(--mut)}
       <div style="background:var(--surf);border:.5px solid var(--brd);border-radius:14px;padding:20px 24px">
         <div style="font-size:14px;font-weight:600;margin-bottom:14px;color:var(--acc)">📄 Pages du site</div>
         <div style="display:flex;flex-direction:column;gap:8px;font-size:12px">
-          <div style="padding:10px 14px;background:var(--surf2);border-radius:8px"><div style="color:var(--acc);font-weight:600">index.html</div><div style="color:var(--mut);font-size:11px;margin-top:2px">Page de connexion — Enregistre automatiquement chaque connexion dans Firestore</div></div>
-          <div style="padding:10px 14px;background:var(--surf2);border-radius:8px"><div style="color:var(--acc);font-weight:600">planning.html</div><div style="color:var(--mut);font-size:11px;margin-top:2px">Planning hebdomadaire — Popup anniversaire automatique — Accès Admin si rôle admin/adhérentadmin</div></div>
-          <div style="padding:10px 14px;background:var(--surf2);border-radius:8px"><div style="color:var(--acc);font-weight:600">mon-profil.html</div><div style="color:var(--mut);font-size:11px;margin-top:2px">Profil personnel — Modification infos + changement mot de passe (réauthentification requise)</div></div>
+          <div style="padding:10px 14px;background:var(--surf2);border-radius:8px"><div style="color:var(--acc);font-weight:600">index.html</div><div style="color:var(--mut);font-size:11px;margin-top:2px">Page de connexion — Enregistre automatiquement chaque connexion dans Firestore — Démarre le compte à rebours de 1 h — Mot de passe provisoire « Genepi » : redirection vers Mon Profil</div></div>
+          <div style="padding:10px 14px;background:var(--surf2);border-radius:8px"><div style="color:var(--acc);font-weight:600">planning.html</div><div style="color:var(--mut);font-size:11px;margin-top:2px">Planning hebdomadaire — Popup anniversaire automatique (lit profils_publics) — Bouton vert 📚 Ressources — Accès Admin si rôle admin/adhérentadmin</div></div>
+          <div style="padding:10px 14px;background:var(--surf2);border-radius:8px"><div style="color:var(--acc);font-weight:600">mon-profil.html</div><div style="color:var(--mut);font-size:11px;margin-top:2px">Profil personnel — Tous les champs obligatoires (prénom, nom, date de naissance, téléphone, adresse) — Changement de mot de passe : 8 caractères minimum, 1 majuscule, 1 chiffre, « Genepi » interdit (réauthentification requise) — Met à jour la mini-fiche profils_publics</div></div>
           <div style="padding:10px 14px;background:var(--surf2);border-radius:8px"><div style="color:var(--acc);font-weight:600">vma.html</div><div style="color:var(--mut);font-size:11px;margin-top:2px">Tableau VMA/FCM personnel — Données stockées dans vma_data</div></div>
-          <div style="padding:10px 14px;background:var(--surf2);border-radius:8px"><div style="color:var(--acc);font-weight:600">plan-competition.html</div><div style="color:var(--mut);font-size:11px;margin-top:2px">Plans de compétition + suivi perso par distance — Données stockées dans race_suivi</div></div>
-          <div style="padding:10px 14px;background:var(--surf2);border-radius:8px;border:.5px solid rgba(79,142,247,.2)"><div style="color:var(--acc);font-weight:600">admin.html</div><div style="color:var(--mut);font-size:11px;margin-top:2px">Interface admin — Planning, Plans compétition, Export Excel, Connexions, Lexique</div></div>
-          <div style="padding:10px 14px;background:var(--surf2);border-radius:8px;border:.5px solid rgba(79,142,247,.2)"><div style="color:var(--acc);font-weight:600">admin-adherents.html</div><div style="color:var(--mut);font-size:11px;margin-top:2px">Gestion adhérents — Créer, Voir, Modifier, Suspendre/Réactiver — Accès admin + adhérentadmin</div></div>
-          <div style="padding:10px 14px;background:var(--surf2);border-radius:8px;border:.5px solid rgba(79,142,247,.2)"><div style="color:var(--acc);font-weight:600">admin-delete.html</div><div style="color:var(--mut);font-size:11px;margin-top:2px">Suppression complète d'un adhérent — Supprime users + vma_data + race_suivi — Accès admin + adhérentadmin</div></div>
-          <div style="padding:10px 14px;background:var(--surf2);border-radius:8px;border:.5px solid rgba(79,142,247,.2)"><div style="color:var(--acc);font-weight:600">connexions.html</div><div style="color:var(--mut);font-size:11px;margin-top:2px">Historique connexions adhérents — Stats + tableau — Auto-suppression après 6 mois</div></div>
+          <div style="padding:10px 14px;background:var(--surf2);border-radius:8px"><div style="color:var(--acc);font-weight:600">plan-competition.html</div><div style="color:var(--mut);font-size:11px;margin-top:2px">Plans de compétition + suivi perso par distance — Données stockées dans race_suivi — Onglet Suivi du groupe (lit profils_publics)</div></div>
+          <div style="padding:10px 14px;background:var(--surf2);border-radius:8px;border:.5px solid rgba(79,142,247,.2)"><div style="color:var(--acc);font-weight:600">admin.html</div><div style="color:var(--mut);font-size:11px;margin-top:2px">Interface admin — Planning, Plans compétition, Export Excel, Connexions, Ressources, Lexique</div></div>
+          <div style="padding:10px 14px;background:var(--surf2);border-radius:8px;border:.5px solid rgba(79,142,247,.2)"><div style="color:var(--acc);font-weight:600">admin-adherents.html</div><div style="color:var(--mut);font-size:11px;margin-top:2px">Gestion adhérents — Créer, Voir, Modifier, Suspendre/Réactiver — Accès admin + adhérentadmin — Le rôle (dont « Coach renfo ») ne peut être choisi que par un admin</div></div>
+          <div style="padding:10px 14px;background:var(--surf2);border-radius:8px;border:.5px solid rgba(79,142,247,.2)"><div style="color:var(--acc);font-weight:600">admin-delete.html</div><div style="color:var(--mut);font-size:11px;margin-top:2px">Suppression complète d'un adhérent — Supprime users + vma_data + race_suivi + profils_publics — Accès admin + adhérentadmin</div></div>
+          <div style="padding:10px 14px;background:var(--surf2);border-radius:8px;border:.5px solid rgba(79,142,247,.2)"><div style="color:var(--acc);font-weight:600">connexions.html</div><div style="color:var(--mut);font-size:11px;margin-top:2px">Historique connexions adhérents — Ligne de résumé (actifs, suspendus, rôles) + stats + tableau — Auto-suppression après 6 mois</div></div>
+          <div style="padding:10px 14px;background:var(--surf2);border-radius:8px"><div style="color:var(--acc);font-weight:600">ressources.html</div><div style="color:var(--mut);font-size:11px;margin-top:2px">Documents et Renforcement — Liens Google Drive / Docs / Slides / YouTube affichés dans la page, sans bouton télécharger — Dossiers Drive en vignettes — Accès tous les adhérents (bouton « ⚙️ Gérer » pour admin et renfo)</div></div>
+          <div style="padding:10px 14px;background:var(--surf2);border-radius:8px;border:.5px solid rgba(79,142,247,.2)"><div style="color:var(--acc);font-weight:600">admin-ressources.html</div><div style="color:var(--mut);font-size:11px;margin-top:2px">Gestion des Ressources — Ajouter, modifier, supprimer, tester un lien — Admin : les 2 rubriques — Coach renfo : rubrique Renforcement seulement</div></div>
+          <div style="padding:10px 14px;background:var(--surf2);border-radius:8px;border:.5px solid rgba(79,142,247,.2)"><div style="color:var(--acc);font-weight:600">test-securite.html</div><div style="color:var(--mut);font-size:11px;margin-top:2px">SITE DE TEST UNIQUEMENT — Tests de sécurité (rôle admin, lecture des fiches, droits sur les ressources) — Ne jamais mettre sur l'officiel</div></div>
         </div>
         <div style="font-size:13px;font-weight:600;margin-top:16px;margin-bottom:10px;color:var(--txt)">📦 Fichiers partagés</div>
         <div style="display:flex;flex-direction:column;gap:8px;font-size:12px">
           <div style="padding:10px 14px;background:var(--surf2);border-radius:8px"><div style="color:#f59e0b;font-weight:600">shared-styles.css</div><div style="color:var(--mut);font-size:11px;margin-top:2px">Styles communs — Dark mode, variables CSS, header, boutons, badges, responsive</div></div>
-          <div style="padding:10px 14px;background:var(--surf2);border-radius:8px"><div style="color:#f59e0b;font-weight:600">shared-app.js</div><div style="color:var(--mut);font-size:11px;margin-top:2px">Fonctions communes — firebaseConfig, formatDateTime, getUserDisplayName, getTodayUTC</div></div>
+          <div style="padding:10px 14px;background:var(--surf2);border-radius:8px"><div style="color:#f59e0b;font-weight:600">shared-app.js</div><div style="color:var(--mut);font-size:11px;margin-top:2px">Fonctions communes — firebaseConfig (seul endroit à changer pour changer de projet), MODE_TEST (bandeau « SITE DE TEST » quand true), session de 1 h, mot de passe provisoire, profil obligatoire, mini-fiches publiques, analyse des liens Drive/YouTube, formatDateTime, getUserDisplayName, getTodayUTC</div></div>
           <div style="padding:10px 14px;background:var(--surf2);border-radius:8px"><div style="color:#f59e0b;font-weight:600">logo-ggt.png</div><div style="color:var(--mut);font-size:11px;margin-top:2px">Logo GGT — Affiché dans le header de toutes les pages</div></div>
           <div style="padding:10px 14px;background:var(--surf2);border-radius:8px"><div style="color:#f59e0b;font-weight:600">favicon.png</div><div style="color:var(--mut);font-size:11px;margin-top:2px">Icône onglet navigateur</div></div>
           <div style="padding:10px 14px;background:var(--surf2);border-radius:8px"><div style="color:#f59e0b;font-weight:600">GGT_Template_Plan_Course.xlsx</div><div style="color:var(--mut);font-size:11px;margin-top:2px">Template Excel — Utilisé dans Admin → Plans compétition pour créer un nouveau plan</div></div>
@@ -295,15 +298,19 @@ textarea::placeholder{color:var(--mut)}
         <div style="display:flex;flex-direction:column;gap:8px;font-size:12px">
           <div style="padding:10px 14px;background:var(--surf2);border-radius:8px">
             <div style="color:#ef4444;font-weight:600">admin</div>
-            <div style="color:var(--mut);font-size:11px;margin-top:2px">Accès total — Modifier planning, créer/modifier/supprimer adhérents, gérer rôles, voir connexions</div>
+            <div style="color:var(--mut);font-size:11px;margin-top:2px">Accès total — Modifier planning, créer/modifier/supprimer adhérents, gérer rôles, voir connexions, gérer les Ressources (Documents et Renforcement), lire toutes les fiches</div>
           </div>
           <div style="padding:10px 14px;background:var(--surf2);border-radius:8px">
             <div style="color:var(--acc);font-weight:600">adhérentadmin</div>
-            <div style="color:var(--mut);font-size:11px;margin-top:2px">Accès partiel — Créer/modifier/suspendre adhérents (SAUF modifier les rôles) — Voit bouton Admin</div>
+            <div style="color:var(--mut);font-size:11px;margin-top:2px">Accès partiel — Créer/modifier/suspendre adhérents (SAUF modifier les rôles) — Voit bouton Admin — Lit toutes les fiches adhérents</div>
+          </div>
+          <div style="padding:10px 14px;background:var(--surf2);border-radius:8px">
+            <div style="color:#a874ff;font-weight:600">renfo</div>
+            <div style="color:var(--mut);font-size:11px;margin-top:2px">Coach renforcement — Adhérent normal + gère uniquement la rubrique Renforcement des Ressources (ajouter, modifier, supprimer) — Aucun accès Admin — Rôle attribué par un admin</div>
           </div>
           <div style="padding:10px 14px;background:var(--surf2);border-radius:8px">
             <div style="color:var(--grn);font-weight:600">adhérent</div>
-            <div style="color:var(--mut);font-size:11px;margin-top:2px">Accès standard — Planning, VMA, Plans compétition, Mon Profil</div>
+            <div style="color:var(--mut);font-size:11px;margin-top:2px">Accès standard — Planning, VMA, Plans compétition, Ressources (lecture), Mon Profil — Ne lit que sa propre fiche</div>
           </div>
           <div style="padding:10px 14px;background:var(--surf2);border-radius:8px">
             <div style="color:var(--amb);font-weight:600">suspendu</div>
@@ -322,7 +329,7 @@ textarea::placeholder{color:var(--mut)}
           </div>
           <div style="padding:10px 14px;background:var(--surf2);border-radius:8px">
             <div style="color:var(--acc);font-weight:600">users</div>
-            <div style="color:var(--mut);font-size:11px;margin-top:2px">Profils adhérents — Champs: uid, email, prenom, nom, dob, tel, adresse, role, status, createdAt<br/>Lecture: tous — Écriture: chacun son profil + admin/adhérentadmin</div>
+            <div style="color:var(--mut);font-size:11px;margin-top:2px">Profils adhérents — Champs: uid, email, prenom, nom, dob, tel, adresse, role, status, createdAt<br/>Lecture: chacun sa fiche + admin/adhérentadmin — Écriture: chacun son profil (sans pouvoir changer son rôle) + admin/adhérentadmin (le rôle : admin seulement)</div>
           </div>
           <div style="padding:10px 14px;background:var(--surf2);border-radius:8px">
             <div style="color:var(--acc);font-weight:600">vma_data</div>
@@ -334,11 +341,19 @@ textarea::placeholder{color:var(--mut)}
           </div>
           <div style="padding:10px 14px;background:var(--surf2);border-radius:8px">
             <div style="color:var(--acc);font-weight:600">race_suivi</div>
-            <div style="color:var(--mut);font-size:11px;margin-top:2px">Suivi perso des courses — DocID = uid_competitionId — Lecture/Écriture: tous les connectés</div>
+            <div style="color:var(--mut);font-size:11px;margin-top:2px">Suivi perso des courses — DocID = uid_competitionId — Lecture: tous les connectés — Écriture: chacun son suivi (l'ID commence par son uid) — Suppression: aussi admin/adhérentadmin</div>
           </div>
           <div style="padding:10px 14px;background:var(--surf2);border-radius:8px">
             <div style="color:var(--acc);font-weight:600">connexions</div>
-            <div style="color:var(--mut);font-size:11px;margin-top:2px">Log connexions — Enregistré automatiquement à chaque login — DocID = uid_timestamp — Auto-suppression après 6 mois</div>
+            <div style="color:var(--mut);font-size:11px;margin-top:2px">Log connexions — Enregistré automatiquement à chaque login — DocID = uid_timestamp — Auto-suppression après 6 mois — Écriture: chacun enregistre la sienne — Modification/suppression: admin seulement</div>
+          </div>
+          <div style="padding:10px 14px;background:var(--surf2);border-radius:8px">
+            <div style="color:var(--acc);font-weight:600">profils_publics</div>
+            <div style="color:var(--mut);font-size:11px;margin-top:2px">Mini-fiche publique — Champs: prenom, nom, jour, mois (pas de téléphone, adresse ni année de naissance) — DocID = uid — Lecture: tous les connectés — Écriture: chacun la sienne + admin/adhérentadmin — Alimentée automatiquement (connexion, enregistrement du profil, passage d'un admin) — Sert aux anniversaires et au Suivi du groupe</div>
+          </div>
+          <div style="padding:10px 14px;background:var(--surf2);border-radius:8px">
+            <div style="color:var(--acc);font-weight:600">ressources</div>
+            <div style="color:var(--mut);font-size:11px;margin-top:2px">Documents et exercices — Champs: rubrique (documents | renforcement), categorie, titre, description, lien (https), ordre — Lecture: tous les connectés — Écriture: admin partout ; coach renfo : rubrique renforcement seulement</div>
           </div>
         </div>
       </div>
@@ -350,41 +365,132 @@ textarea::placeholder{color:var(--mut)}
         <pre style="background:var(--bg);border:.5px solid var(--brd);border-radius:8px;padding:14px;font-size:11px;color:#a8b0c8;overflow-x:auto;line-height:1.7">rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+
+    // ---------- Fonctions utilitaires ----------
+    function connecte() {
+      return request.auth != null;
+    }
+
+    function roleConnecte() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role;
+    }
+
+    function estAdmin() {
+      return connecte() &amp;&amp; roleConnecte() == 'admin';
+    }
+
+    function estStaff() {
+      return connecte() &amp;&amp; roleConnecte() in ['admin', 'adhérentadmin'];
+    }
+
+    // Coach du renforcement : peut gérer UNIQUEMENT la rubrique "renforcement" des ressources
+    function estRenfo() {
+      return connecte() &amp;&amp; roleConnecte() == 'renfo';
+    }
+
+    // Contenu autorisé pour un document de la collection "ressources"
+    function ressourceValide() {
+      return request.resource.data.keys().hasOnly(['rubrique', 'categorie', 'titre', 'description', 'lien', 'ordre'])
+        &amp;&amp; request.resource.data.rubrique in ['documents', 'renforcement']
+        &amp;&amp; request.resource.data.titre is string
+        &amp;&amp; request.resource.data.titre.size() &gt; 0
+        &amp;&amp; request.resource.data.titre.size() &lt;= 150
+        &amp;&amp; request.resource.data.get('categorie', '') is string
+        &amp;&amp; request.resource.data.get('description', '') is string
+        &amp;&amp; request.resource.data.get('ordre', 0) is number
+        &amp;&amp; request.resource.data.lien is string
+        &amp;&amp; request.resource.data.lien.matches('https://.*')
+        &amp;&amp; request.resource.data.lien.size() &lt;= 600;
+    }
+
+    // Rôle du document envoyé / du document existant ('adhérent' par défaut si absent)
+    function roleEnvoye() {
+      return request.resource.data.get('role', 'adhérent');
+    }
+
+    function roleActuel() {
+      return resource.data.get('role', 'adhérent');
+    }
+
+    // ---------- PLANNINGS : lecture connectés, écriture admin ----------
     match /plannings/{weekId} {
-      allow read: if request.auth != null;
-      allow write: if request.auth != null &amp;&amp;
-        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+      allow read: if connecte();
+      allow write: if estAdmin();
     }
+
+    // ---------- USERS : profils ----------
+    // CORRECTION : plus personne ne peut changer un rôle sauf un admin.
     match /users/{userId} {
-      allow read: if request.auth != null;
-      allow write: if request.auth != null &amp;&amp; (
-        request.auth.uid == userId ||
-        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role in ['admin', 'adhérentadmin']
-      );
+      // CORRECTION : chacun ne lit que sa propre fiche ; admin et adhérentadmin lisent tout.
+      allow read: if connecte() &amp;&amp; (request.auth.uid == userId || estStaff());
+
+      // Création : staff uniquement ; le rôle créé doit être "adhérent" sauf si c'est un admin
+      allow create: if estStaff() &amp;&amp; (roleEnvoye() == 'adhérent' || estAdmin());
+
+      // Modification :
+      //  - admin : tout
+      //  - adhérentadmin : tout SAUF le rôle
+      //  - chacun son profil, rôle inchangé
+      allow update: if estAdmin()
+        || (estStaff() &amp;&amp; roleEnvoye() == roleActuel())
+        || (request.auth.uid == userId &amp;&amp; roleEnvoye() == roleActuel());
+
+      allow delete: if estStaff();
     }
+
+    // ---------- PROFILS_PUBLICS : mini-fiche (prénom, nom, jour et mois de naissance) ----------
+    // Sert aux anniversaires et au suivi du groupe. Lisible par tous les connectés.
+    // Chacun écrit la sienne ; le staff peut écrire et supprimer celles de tout le monde.
+    match /profils_publics/{userId} {
+      allow read: if connecte();
+      allow create, update: if connecte()
+        &amp;&amp; (request.auth.uid == userId || estStaff())
+        &amp;&amp; request.resource.data.keys().hasOnly(['prenom', 'nom', 'jour', 'mois'])
+        &amp;&amp; request.resource.data.get('prenom', '') is string
+        &amp;&amp; request.resource.data.get('nom', '') is string;
+      allow delete: if estStaff();
+    }
+
+    // ---------- RESSOURCES : documents et renforcement (liens Drive / YouTube) ----------
+    // Lecture : tous les connectés.
+    // Écriture : l'administrateur partout ; le coach "renfo" seulement dans la rubrique "renforcement".
+    match /ressources/{docId} {
+      allow read: if connecte();
+      allow create: if ressourceValide()
+        &amp;&amp; (estAdmin() || (estRenfo() &amp;&amp; request.resource.data.rubrique == 'renforcement'));
+      allow update: if ressourceValide()
+        &amp;&amp; (estAdmin() || (estRenfo() &amp;&amp; resource.data.rubrique == 'renforcement' &amp;&amp; request.resource.data.rubrique == 'renforcement'));
+      allow delete: if estAdmin() || (estRenfo() &amp;&amp; resource.data.rubrique == 'renforcement');
+    }
+
+    // ---------- VMA_DATA : inchangé ----------
     match /vma_data/{userId} {
-      allow read: if request.auth != null &amp;&amp; (
-        request.auth.uid == userId ||
-        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role in ['admin', 'adhérentadmin']
-      );
-      allow write: if request.auth != null &amp;&amp; (
-        request.auth.uid == userId ||
-        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role in ['admin', 'adhérentadmin']
-      );
+      allow read, write: if connecte() &amp;&amp; (request.auth.uid == userId || estStaff());
     }
+
+    // ---------- RACE_PLANS : lecture connectés, écriture admin ----------
     match /race_plans/{planId} {
-      allow read: if request.auth != null;
-      allow write: if request.auth != null &amp;&amp;
-        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+      allow read: if connecte();
+      allow write: if estAdmin();
     }
+
+    // ---------- RACE_SUIVI : chacun son suivi ----------
+    // CORRECTION : l'identifiant du document doit commencer par l'UID de la personne connectée.
     match /race_suivi/{docId} {
-      allow read: if request.auth != null;
-      allow write: if request.auth != null;
+      allow read: if connecte();
+      allow create, update: if connecte() &amp;&amp; (docId.matches(request.auth.uid + '_.*') || estAdmin());
+      allow delete: if connecte() &amp;&amp; (docId.matches(request.auth.uid + '_.*') || estStaff());
     }
+
+    // ---------- CONNEXIONS : journal ----------
+    // CORRECTION : on ne peut enregistrer que SA propre connexion ;
+    // modifier ou effacer = admin seulement.
     match /connexions/{docId} {
-      allow read: if request.auth != null;
-      allow write: if request.auth != null;
+      allow read: if connecte();
+      allow create: if connecte() &amp;&amp; request.resource.data.uid == request.auth.uid;
+      allow update, delete: if estAdmin();
     }
+
   }
 }</pre>
       </div>
@@ -395,10 +501,15 @@ service cloud.firestore {
         <div style="display:flex;flex-direction:column;gap:8px;font-size:12px;color:var(--mut)">
           <div>✓ Mettre à jour le planning chaque semaine (lundi idéalement)</div>
           <div>✓ Vérifier les connexions (page Connexions) — les vieilles sont auto-supprimées après 6 mois</div>
-          <div>✓ Supprimer un adhérent via admin-delete.html (users + vma_data + race_suivi) — Puis supprimer manuellement de Firebase Auth</div>
+          <div>✓ Supprimer un adhérent via admin-delete.html (users + vma_data + race_suivi + profils_publics) — Puis supprimer manuellement de Firebase Auth</div>
           <div>✓ Si règles Firestore modifiées → mettre à jour le lexique ici</div>
           <div>✓ Tester sur mobile régulièrement (responsive design)</div>
           <div>✓ Vérifier qu'il n'y a pas d'erreurs console (F12)</div>
+          <div>✓ Après un envoi sur GitHub : attendre environ 10 min puis Ctrl + Maj + R avant de conclure à un bug (copie gardée par le navigateur)</div>
+          <div>✓ Tester d'abord sur le site de test, puis sur l'officiel — Copier le texte des règles Firestore dans un fichier avant de le modifier</div>
+          <div>✓ En remplaçant index.html : garder la ligne sessionStorage.setItem('ggt_logged_' …) (sinon chaque connexion est enregistrée en double)</div>
+          <div>✓ Ressources : dans Drive, partager en « toute personne disposant du lien » et désactiver téléchargement / impression / copie ; pour des photos, utiliser un Google Slides</div>
+          <div>✓ Après une mise en ligne : se connecter en admin une fois (recrée les mini-fiches publiques de tous les adhérents)</div>
         </div>
       </div>
 
@@ -409,6 +520,19 @@ service cloud.firestore {
           <div style="padding:10px 14px;background:var(--surf2);border-radius:8px"><div style="color:var(--acc);font-weight:600">Frontend</div><div style="color:var(--mut);font-size:11px;margin-top:4px">HTML5 / CSS3 / JavaScript ES6<br/>Responsive (mobile + tablette + desktop)</div></div>
           <div style="padding:10px 14px;background:var(--surf2);border-radius:8px"><div style="color:var(--acc);font-weight:600">Backend</div><div style="color:var(--mut);font-size:11px;margin-top:4px">Firebase Authentication (login)<br/>Firebase Firestore (base de données)</div></div>
           <div style="padding:10px 14px;background:var(--surf2);border-radius:8px"><div style="color:var(--acc);font-weight:600">Hosting</div><div style="color:var(--mut);font-size:11px;margin-top:4px">GitHub Pages (davidroussel78)<br/>Déploiement automatique sur push</div></div>
+        </div>
+      </div>
+
+      <!-- FONCTIONNEMENT AUTOMATIQUE -->
+      <div style="background:var(--surf);border:.5px solid var(--brd);border-radius:14px;padding:20px 24px">
+        <div style="font-size:14px;font-weight:600;margin-bottom:14px;color:var(--acc)">⚙️ Fonctionnement automatique</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;font-size:12px">
+          <div style="padding:10px 14px;background:var(--surf2);border-radius:8px"><div style="color:var(--acc);font-weight:600">Session de 1 h</div><div style="color:var(--mut);font-size:11px;margin-top:4px">Compte à rebours en bas à droite — Reconnexion obligatoire à zéro — Durée réglée par SESSION_MINUTES dans shared-app.js</div></div>
+          <div style="padding:10px 14px;background:var(--surf2);border-radius:8px"><div style="color:var(--acc);font-weight:600">Mot de passe provisoire</div><div style="color:var(--mut);font-size:11px;margin-top:4px">Connexion avec « Genepi » → redirection vers Mon Profil, aucune autre page tant qu'il n'est pas changé</div></div>
+          <div style="padding:10px 14px;background:var(--surf2);border-radius:8px"><div style="color:var(--acc);font-weight:600">Profil obligatoire</div><div style="color:var(--mut);font-size:11px;margin-top:4px">Prénom, nom, date de naissance, téléphone (10 chiffres min.), adresse — Sinon redirection vers Mon Profil</div></div>
+          <div style="padding:10px 14px;background:var(--surf2);border-radius:8px"><div style="color:var(--acc);font-weight:600">Fiches fermées</div><div style="color:var(--mut);font-size:11px;margin-top:4px">Un adhérent ne lit que sa fiche ; anniversaires et Suivi du groupe passent par la mini-fiche profils_publics</div></div>
+          <div style="padding:10px 14px;background:var(--surf2);border-radius:8px"><div style="color:var(--acc);font-weight:600">Ressources</div><div style="color:var(--mut);font-size:11px;margin-top:4px">Liens Drive / Docs / Sheets / Slides / YouTube uniquement (liste blanche) — Affichés dans la page, sans bouton télécharger</div></div>
+          <div style="padding:10px 14px;background:var(--surf2);border-radius:8px"><div style="color:var(--acc);font-weight:600">Site de test</div><div style="color:var(--mut);font-size:11px;margin-top:4px">MODE_TEST = true dans shared-app.js : bandeau orange « SITE DE TEST » + « [TEST] » dans l'onglet — false sur l'officiel</div></div>
         </div>
       </div>
 

@@ -26,6 +26,23 @@
       margin-bottom: 24px;
     }
 
+    .resume {
+      display: none;
+      background: var(--surf);
+      border: 0.5px solid var(--brd);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      font-size: 13px;
+      line-height: 1.7;
+      color: var(--txt);
+    }
+
+    .resume.visible { display: block; }
+    .resume .sep { color: var(--mut); }
+    .resume .nb { font-weight: var(--font-weight-bold); color: var(--acc); }
+    .resume .nb.susp { color: var(--amb); }
+
     .content-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -171,6 +188,8 @@
   <div class="main">
     <div class="page-title">👥 Connexions des adhérents</div>
     <div class="page-sub">6 derniers mois</div>
+
+    <div class="resume" id="resume-membres"></div>
 
     <div class="content-grid">
       <!-- STATS (4 colonnes) -->
@@ -375,6 +394,58 @@
       });
     }
 
+    // ==================== RÉSUMÉ DES ADHÉRENTS ====================
+
+    // Compte les adhérents par statut (actif / suspendu) et par rôle.
+    // Un adhérent est « actif » tant qu'il n'est pas « suspendu » (même règle que la page Adhérents).
+    async function afficherResume() {
+      const zone = document.getElementById('resume-membres');
+      try {
+        const snap = await getDocs(collection(db, 'users'));
+        let total = 0, actifs = 0, suspendus = 0;
+        const roles = { 'admin': 0, 'adhérentadmin': 0, 'renfo': 0 };
+        snap.forEach(function(d) {
+          const u = d.data();
+          total++;
+          if (u.status === 'suspendu') suspendus++; else actifs++;
+          if (Object.prototype.hasOwnProperty.call(roles, u.role)) roles[u.role]++;
+        });
+
+        const morceaux = [
+          { n: actifs, t: actifs > 1 ? 'actifs' : 'actif', classe: '' },
+          { n: suspendus, t: suspendus > 1 ? 'suspendus' : 'suspendu', classe: 'susp' },
+          { n: roles['admin'], t: 'admin', classe: '' },
+          { n: roles['adhérentadmin'], t: 'adhérent admin', classe: '' },
+          { n: roles['renfo'], t: 'coach renfo', classe: '' }
+        ];
+
+        zone.textContent = '';
+        const titre = document.createElement('span');
+        titre.textContent = '👥 ' + total + (total > 1 ? ' adhérents' : ' adhérent') + ' :';
+        zone.appendChild(titre);
+        let premier = true;
+        morceaux.forEach(function(m) {
+          // « actifs » et « suspendus » toujours affichés ; les rôles seulement s'il y en a
+          const obligatoire = m.t.indexOf('actif') === 0 || m.t.indexOf('suspendu') === 0;
+          if (m.n === 0 && !obligatoire) return;
+          const sep = document.createElement('span');
+          sep.className = 'sep';
+          sep.textContent = premier ? ' ' : ' · ';
+          zone.appendChild(sep);
+          premier = false;
+          const nb = document.createElement('span');
+          nb.className = 'nb' + (m.classe ? ' ' + m.classe : '');
+          nb.textContent = String(m.n);
+          zone.appendChild(nb);
+          zone.appendChild(document.createTextNode(' ' + m.t));
+        });
+        zone.classList.add('visible');
+      } catch (error) {
+        console.warn('Résumé des adhérents indisponible:', error);
+        zone.classList.remove('visible');
+      }
+    }
+
     window.logout = function() {
       signOut(auth).then(function() {
         window.location.href = 'index.html';
@@ -401,6 +472,7 @@
         document.getElementById('user-name').textContent = getUserDisplayName(userSnap.data(), user.email);
 
         // Charger les connexions
+        afficherResume();
         await loadConnexions();
 
       } catch (error) {
